@@ -1,6 +1,8 @@
 import React, { useState, useEffect } from 'react'
 import { AlarmControl } from './AlarmControl'
 import { EmojiBtn } from '../EmojiBtn'
+import { sendWSEvent } from '../../helpers/requests'
+import { EVENTS } from '../../helpers/constants'
 
 export const AlarmModal = () => {
   const [alarms, setAlarms] = useState([])
@@ -13,7 +15,7 @@ export const AlarmModal = () => {
   useEffect(() => {
     let fetchAlarms = async () => {
       try {
-        let response = await fetch('/alarm.json')
+        let response = await fetch('/alarms')
         if (response.ok) {
           let text = await response.text()
           try {
@@ -34,15 +36,7 @@ export const AlarmModal = () => {
   }, [])
 
   const saveAlarms = (e) => {
-    const requestOptions = {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(alarms)
-    };
-    fetch('/alarm.json', requestOptions)
-      .then(response => setAlarms(response.json()));
-
-    handleOpen();
+    sendWSEvent(EVENTS.alarms, alarms);
   }
 
   return (
