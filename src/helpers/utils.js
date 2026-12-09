@@ -13,4 +13,5 @@ export const title = (string) => {
 
 export const HEXToIntColor = (hexString) => parseInt(hexString.slice(1), 16)
 
-export const IntColorToHEX = (i) => `#${i.toString(16)}`
+// <input type="color"> only accepts exactly "#rrggbb", so keep leading zeros.
+export const IntColorToHEX = (i) => `#${(i & 0xffffff).toString(16).padStart(6, '0')}`

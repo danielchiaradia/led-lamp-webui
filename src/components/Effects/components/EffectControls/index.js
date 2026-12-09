@@ -44,7 +44,7 @@ const Control = ({ effectKey, value, handleChangeForm }) => {
   )
 }
 
-export const EffectControl = ({ effect = {}, setEffects, activeEffect }) => {
+export const EffectControl = ({ effect = {}, setEffects }) => {
   const [formState, setFormState] = useState({ ...effect })
   const [sendUpdate, setSendUpdate] = useState({});
 
@@ -63,22 +63,6 @@ export const EffectControl = ({ effect = {}, setEffects, activeEffect }) => {
   }, 
   [sendUpdate]);
 
-  useEffect(() => {
-    const handler = setTimeout(() => {
-      
-      setEffects((prevEffects) => {
-        return prevEffects.map((item, index) => {
-          if (index === activeEffect) return formState
-          return item
-        })
-      })
-    }, 500)
-
-    return () => {
-      clearTimeout(handler)
-    }
-  }, [formState]) // eslint-disable-line react-hooks/exhaustive-deps
-
   const handleChangeForm = (e) => {
     let value
     switch (e.target.type) {
@@ -94,8 +78,14 @@ export const EffectControl = ({ effect = {}, setEffects, activeEffect }) => {
       default:
         value = e.target.value
     }
-    setFormState({ ...formState, [e.target.name]: value })
-    setSendUpdate({ ...formState, [e.target.name]: value });
+    const updated = { ...formState, [e.target.name]: value }
+    setFormState(updated)
+    setSendUpdate(updated)
+    // Update the overview right away, matched by id: a delayed update could
+    // land on another effect if the active effect changed in between.
+    setEffects((prevEffects) =>
+      prevEffects.map((item) => (item.i === updated.i ? updated : item))
+    )
   }
 
   return (

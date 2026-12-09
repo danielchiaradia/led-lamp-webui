@@ -64,6 +64,6 @@ export const calcInputProps = (key, value) => {
 
 export const calcInputValue = (key, value) => {
   if (key.toLowerCase().includes('color'))
-    return value ? IntColorToHEX(value) : value
+    return Number.isInteger(value) ? IntColorToHEX(value) : value
   return value
 }

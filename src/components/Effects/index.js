@@ -46,7 +46,6 @@ export const Effects = ({ activeWSEffect }) => {
     <div className="grid-container-layout">
       <EffectControl
         effect={effects[activeEffect]}
-        activeEffect={activeEffect}
         setEffects={setEffects}
       />
       <EffectsPicker
